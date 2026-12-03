@@ -1,0 +1,13 @@
+BRIGHTWAY PACKAGING CO.
+Supplier: Brightway Packaging Co.
+Bill Number: 22337
+Date of Issue: March 30, 2026
+Purchase Order Ref: PO-450014
+
+SKU | Item | Qty | Price | Line Total
+SKU-1501 | Industrial degreaser 5L | 6 | USD 118.02 | USD 708.12
+SKU-1500 | Steel shelving bracket | 18 | USD 101.08 | USD 1,819.44
+
+Sub-total: USD 2,527.56
+Tax: USD 202.20
+Invoice Total: USD 2,729.76

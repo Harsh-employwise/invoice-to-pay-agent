@@ -1,0 +1,17 @@
+TAX INVOICE
+From: Silverline Logistics LLC
+Supplier ID: V1003
+Bill To: Northwind Distribution Inc.
+Invoice #: BILL-85752
+Date: 02/05/2026
+Customer PO: PO-450006
+
+SKU-0300  Copper wire 12AWG  x42 @ 104.90 = 4,405.80
+SKU-0307  Hand truck  x46 @ 100.29 = 4,613.34
+SKU-0301  Forklift battery cell  x20 @ 89.97 = 1,799.40
+SKU-0305  Floor marking tape  x9 @ 141.81 = 1,276.29
+SKU-0306  Label stock 4x6  x41 @ 82.67 = 3,389.47
+
+Net Amount: 15,484.30
+Sales Tax: 0.00
+Amount Due (USD): 15,484.30

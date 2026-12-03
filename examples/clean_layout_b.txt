@@ -1,0 +1,14 @@
+TAX INVOICE
+From: Vertex Tools & Hardware
+Supplier ID: V1004
+Bill To: Northwind Distribution Inc.
+Invoice #: INV62644
+Date: 15/04/2026
+Customer PO: PO-450001
+
+SKU-0402  Steel shelving bracket  x14 @ 34.29 = 480.06
+SKU-0400  Shrink film roll  x33 @ 92.42 = 3,049.86
+
+Net Amount: 3,529.92
+Sales Tax: 176.50
+Amount Due (CAD): 3,706.42

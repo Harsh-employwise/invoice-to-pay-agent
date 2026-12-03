@@ -1,0 +1,15 @@
+MERIDIAN INDUSTRIAL SUPPLY
+Supplier: Meridian Industrial Supply
+Bill Number: BILL-43189
+Date of Issue: May 20, 2026
+Purchase Order Ref: PO-450005
+
+SKU | Item | Qty | Price | Line Total
+SKU-2807 | Packing tape 48mm | 10 | USD 30.97 | USD 309.70
+SKU-2801 | Zip bags 6x9 | 10 | USD 19.89 | USD 198.90
+SKU-2800 | Copper wire 12AWG | 34 | USD 57.66 | USD 1,960.44
+SKU-2806 | Forklift battery cell | 44 | USD 141.10 | USD 6,208.40
+
+Sub-total: USD 8,677.44
+Tax: USD 0.00
+Invoice Total: USD 8,677.44
