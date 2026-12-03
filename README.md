@@ -131,13 +131,16 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[de
 
 Set `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_DEPLOYMENT` (a deployment
 that supports tool calling, such as gpt-4o) to turn on the LLM agent. Set `AZURE_DI_ENDPOINT` and
-`AZURE_DI_KEY` to turn on Document Intelligence for PDF and image uploads. With `*_MODE=auto` (the
+`AZURE_DI_KEY` to turn on Document Intelligence. Once it is on, every document goes to it,
+including text uploads (there is no per-content-type fallback to the offline extractor). With `*_MODE=auto` (the
 default), each component uses Azure when its credentials are present and the offline version
 otherwise. `/health` reports which ones are active.
 
 Document Intelligence's `prebuilt-invoice` model does not return a vendor master ID. The pipeline
-resolves the vendor by name against the ERP. The mapping also reads `VendorTaxId` if your
-documents carry one.
+resolves the vendor by name against the ERP. If a document carries `VendorTaxId`, the mapping uses
+it as the vendor ID and skips the name lookup, so it only helps when your ERP vendor IDs are tax
+IDs; otherwise expect `VENDOR_UNKNOWN`. Currency is read from the `InvoiceTotal` currency code;
+if that is missing the invoice is flagged `EXTRACTION_INCOMPLETE`.
 
 ## Running
 
@@ -180,9 +183,10 @@ curl localhost:8000/erp/purchase-orders/PO-450009
 curl "localhost:8000/erp/goods-receipts?po_number=PO-450009"
 ```
 
-Error handling: 404 for an unknown invoice, 409 for an illegal state transition (for example,
+Error handling: 400 for an empty upload, 404 for an unknown invoice, 409 for an illegal state transition (for example,
 approving an auto-approved invoice), 422 for validation errors and unreadable documents (the
-failed record is kept for audit and its id is returned), 413 for uploads over 10 MB. Every
+failed record is kept for audit and its id is returned), 413 for uploads over 10 MB. An ERP outage during processing also surfaces as 422 (not 503),
+with the failed record kept. Every
 response has an `x-request-id` header. Interactive docs are at `/docs`.
 
 ## Synthetic data and evaluation
@@ -226,8 +230,8 @@ Notes on these numbers:
 
 * **Maximum touchless rate.** 174 of the 400 invoices are labeled as needing review, so the most
   any system could reach here is 56.5% touchless. The pipeline's 6 false positives (2.7% of the
-  226 labeled-touchless invoices) are all invoices with unrecoverable OCR damage (5 transposed totals, caught as
-  `TOTAL_MISMATCH`, and 1 dropped PO line). Sending those to a person is the intended conservative behavior.
+  226 labeled-touchless invoices) are all invoices with unrecoverable OCR damage (3 transposed totals and 2 dropped
+  item rows, caught as `TOTAL_MISMATCH`, and 1 dropped PO line, caught as `MISSING_PO`). Sending those to a person is the intended conservative behavior.
 * **Field accuracy is optimistic.** I wrote the offline extractor and the document generator
   together, so near-perfect extraction on clean and recoverably-noisy text is expected. Accuracy
   falls to 90.5% on documents with unrecoverable noise. The 99.7% says nothing about Azure
